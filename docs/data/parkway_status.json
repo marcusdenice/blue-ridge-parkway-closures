@@ -1,12 +1,12 @@
 {
- "run_date": "2026-11-27",
- "fetched_at": "2026-11-27 14:00:21.363608",
- "nps_as_of": "12:29 P.M, Thursday, November 26, 2026",
+ "run_date": "2026-11-28",
+ "fetched_at": "2026-11-28 14:00:19.218526",
+ "nps_as_of": "7:01 A.M, Saturday, November 28, 2026",
  "summary": {
   "NC": {
-   "run_date": "2026-11-27",
-   "fetched_at": "2026-11-27 14:00:21.363608",
-   "nps_as_of": "12:29 P.M, Thursday, November 26, 2026",
+   "run_date": "2026-11-28",
+   "fetched_at": "2026-11-28 14:00:19.218526",
+   "nps_as_of": "7:01 A.M, Saturday, November 28, 2026",
    "scope": "NC",
    "sections": 43,
    "miles_total": 252.1,
@@ -18,32 +18,32 @@
    "pct_passable": 44.3
   },
   "ALL": {
-   "run_date": "2026-11-27",
-   "fetched_at": "2026-11-27 14:00:21.363608",
-   "nps_as_of": "12:29 P.M, Thursday, November 26, 2026",
+   "run_date": "2026-11-28",
+   "fetched_at": "2026-11-28 14:00:19.218526",
+   "nps_as_of": "7:01 A.M, Saturday, November 28, 2026",
    "scope": "ALL",
    "sections": 66,
    "miles_total": 469.0,
-   "miles_open": 245.2,
+   "miles_open": 250.0,
    "miles_reduced": 31.6,
-   "miles_closed": 192.2,
+   "miles_closed": 187.4,
    "miles_unknown": 0.0,
-   "pct_open": 52.3,
-   "pct_passable": 59.0
+   "pct_open": 53.3,
+   "pct_passable": 60.0
   },
   "VA": {
-   "run_date": "2026-11-27",
-   "fetched_at": "2026-11-27 14:00:21.363608",
-   "nps_as_of": "12:29 P.M, Thursday, November 26, 2026",
+   "run_date": "2026-11-28",
+   "fetched_at": "2026-11-28 14:00:19.218526",
+   "nps_as_of": "7:01 A.M, Saturday, November 28, 2026",
    "scope": "VA",
    "sections": 23,
    "miles_total": 216.9,
-   "miles_open": 165.1,
+   "miles_open": 169.9,
    "miles_reduced": 0.0,
-   "miles_closed": 51.8,
+   "miles_closed": 47.0,
    "miles_unknown": 0.0,
-   "pct_open": 76.1,
-   "pct_passable": 76.1
+   "pct_open": 78.3,
+   "pct_passable": 78.3
   }
  },
  "sections": {
@@ -291,9 +291,9 @@
      "mp_end": 27.1,
      "length_mi": 11.0,
      "crossroads": "VA Route 814 (Love Road) to VA Route 56 (Tye River Road)",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather closure",
      "gated": true
     }
    },
@@ -419,9 +419,9 @@
      "mp_end": 45.5,
      "length_mi": 16.4,
      "crossroads": "VA Route 603 (Irish Creek Road) to US Route 60",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather Closure",
      "gated": true
     }
    },
@@ -823,9 +823,9 @@
      "mp_end": 105.8,
      "length_mi": 14.8,
      "crossroads": "Bearwallow Gap to US Route 460",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -1391,9 +1391,9 @@
      "mp_end": 199.0,
      "length_mi": 0.6,
      "crossroads": "VA Route 685 Turkey Ridge Road to Ranger Road/Fancy Gap Maintenance Area",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -1425,7 +1425,7 @@
      "crossroads": "Ranger Road/Fancy Gap Maintenance Area to Sunbelt/Autumnview Road",
      "status": "open",
      "status_raw": "Ungated*",
-     "notes": "Weather Closure",
+     "notes": "",
      "gated": false
     }
    },
@@ -1459,9 +1459,9 @@
      "mp_end": 202.1,
      "length_mi": 2.0,
      "crossroads": "Sunbelt/Autumnview Road to VA Route 608 (Old Appalachian Trail) Includes I-77 Crossing",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -1543,9 +1543,9 @@
      "mp_end": 216.9,
      "length_mi": 14.8,
      "crossroads": "VA Route 608 to State Line",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
