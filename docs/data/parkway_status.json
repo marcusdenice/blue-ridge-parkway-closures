@@ -1,49 +1,49 @@
 {
- "run_date": "2026-11-29",
- "fetched_at": "2026-11-29 14:00:16.068819",
- "nps_as_of": "7:12 A.M, Sunday, November 29, 2026",
+ "run_date": "2026-12-01",
+ "fetched_at": "2026-12-01 14:00:21.961471",
+ "nps_as_of": "9:00 A.M, Tuesday, December 1, 2026",
  "summary": {
   "NC": {
-   "run_date": "2026-11-29",
-   "fetched_at": "2026-11-29 14:00:16.068819",
-   "nps_as_of": "7:12 A.M, Sunday, November 29, 2026",
+   "run_date": "2026-12-01",
+   "fetched_at": "2026-12-01 14:00:21.961471",
+   "nps_as_of": "9:00 A.M, Tuesday, December 1, 2026",
    "scope": "NC",
    "sections": 43,
    "miles_total": 252.1,
-   "miles_open": 101.5,
+   "miles_open": 90.3,
    "miles_reduced": 31.6,
-   "miles_closed": 119.0,
+   "miles_closed": 130.2,
    "miles_unknown": 0.0,
-   "pct_open": 40.3,
-   "pct_passable": 52.8
+   "pct_open": 35.8,
+   "pct_passable": 48.4
   },
   "ALL": {
-   "run_date": "2026-11-29",
-   "fetched_at": "2026-11-29 14:00:16.068819",
-   "nps_as_of": "7:12 A.M, Sunday, November 29, 2026",
+   "run_date": "2026-12-01",
+   "fetched_at": "2026-12-01 14:00:21.961471",
+   "nps_as_of": "9:00 A.M, Tuesday, December 1, 2026",
    "scope": "ALL",
    "sections": 66,
    "miles_total": 469.0,
-   "miles_open": 271.4,
+   "miles_open": 264.6,
    "miles_reduced": 31.6,
-   "miles_closed": 166.0,
+   "miles_closed": 172.8,
    "miles_unknown": 0.0,
-   "pct_open": 57.9,
-   "pct_passable": 64.6
+   "pct_open": 56.4,
+   "pct_passable": 63.2
   },
   "VA": {
-   "run_date": "2026-11-29",
-   "fetched_at": "2026-11-29 14:00:16.068819",
-   "nps_as_of": "7:12 A.M, Sunday, November 29, 2026",
+   "run_date": "2026-12-01",
+   "fetched_at": "2026-12-01 14:00:21.961471",
+   "nps_as_of": "9:00 A.M, Tuesday, December 1, 2026",
    "scope": "VA",
    "sections": 23,
    "miles_total": 216.9,
-   "miles_open": 169.9,
+   "miles_open": 174.3,
    "miles_reduced": 0.0,
-   "miles_closed": 47.0,
+   "miles_closed": 42.6,
    "miles_unknown": 0.0,
-   "pct_open": 78.3,
-   "pct_passable": 78.3
+   "pct_open": 80.4,
+   "pct_passable": 80.4
   }
  },
  "sections": {
@@ -291,9 +291,9 @@
      "mp_end": 27.1,
      "length_mi": 11.0,
      "crossroads": "VA Route 814 (Love Road) to VA Route 56 (Tye River Road)",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -879,9 +879,9 @@
      "mp_end": 112.4,
      "length_mi": 6.6,
      "crossroads": "US Route 460 to VA Route 24 (Washington Avenue)",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Temporary closure for boom axe operations.",
      "gated": true
     }
    },
@@ -2353,7 +2353,7 @@
      "crossroads": "Beacon Heights Overlook to Roseboro Road",
      "status": "closed",
      "status_raw": "Closed",
-     "notes": "Temporary closure for maintenance boom axe operations.",
+     "notes": "Maintenance Operations",
      "gated": true
     }
    },
@@ -2871,9 +2871,9 @@
      "mp_end": 367.6,
      "length_mi": 3.1,
      "crossroads": "South of Craggy Gardens Tunnel to North of Craggy Gardens Picnic Area",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Road Maintenance",
      "gated": true
     }
    },
@@ -2931,9 +2931,9 @@
      "mp_end": 375.7,
      "length_mi": 8.1,
      "crossroads": "North of Craggy Gardens Picnic Area to Bull Gap (North of Elk Mountain/Ox Creek Road)",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Road Maintenance",
      "gated": true
     }
    },
