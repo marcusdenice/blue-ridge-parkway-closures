@@ -1,40 +1,40 @@
 {
- "run_date": "2026-12-02",
- "fetched_at": "2026-12-02 14:00:23.448437",
- "nps_as_of": "6:58 A.M, Wednesday, December 2, 2026",
+ "run_date": "2026-12-03",
+ "fetched_at": "2026-12-03 14:00:21.922660",
+ "nps_as_of": "7:00 A.M, Thursday, December 3, 2026",
  "summary": {
   "NC": {
-   "run_date": "2026-12-02",
-   "fetched_at": "2026-12-02 14:00:23.448437",
-   "nps_as_of": "6:58 A.M, Wednesday, December 2, 2026",
+   "run_date": "2026-12-03",
+   "fetched_at": "2026-12-03 14:00:21.922660",
+   "nps_as_of": "7:00 A.M, Thursday, December 3, 2026",
    "scope": "NC",
    "sections": 43,
    "miles_total": 252.1,
-   "miles_open": 93.0,
+   "miles_open": 138.9,
    "miles_reduced": 31.6,
-   "miles_closed": 127.5,
+   "miles_closed": 81.6,
    "miles_unknown": 0.0,
-   "pct_open": 36.9,
-   "pct_passable": 49.4
+   "pct_open": 55.1,
+   "pct_passable": 67.6
   },
   "ALL": {
-   "run_date": "2026-12-02",
-   "fetched_at": "2026-12-02 14:00:23.448437",
-   "nps_as_of": "6:58 A.M, Wednesday, December 2, 2026",
+   "run_date": "2026-12-03",
+   "fetched_at": "2026-12-03 14:00:21.922660",
+   "nps_as_of": "7:00 A.M, Thursday, December 3, 2026",
    "scope": "ALL",
    "sections": 66,
    "miles_total": 469.0,
-   "miles_open": 267.3,
+   "miles_open": 313.2,
    "miles_reduced": 31.6,
-   "miles_closed": 170.1,
+   "miles_closed": 124.2,
    "miles_unknown": 0.0,
-   "pct_open": 57.0,
-   "pct_passable": 63.7
+   "pct_open": 66.8,
+   "pct_passable": 73.5
   },
   "VA": {
-   "run_date": "2026-12-02",
-   "fetched_at": "2026-12-02 14:00:23.448437",
-   "nps_as_of": "6:58 A.M, Wednesday, December 2, 2026",
+   "run_date": "2026-12-03",
+   "fetched_at": "2026-12-03 14:00:21.922660",
+   "nps_as_of": "7:00 A.M, Thursday, December 3, 2026",
    "scope": "VA",
    "sections": 23,
    "miles_total": 216.9,
@@ -3413,7 +3413,7 @@
      "crossroads": "US Route 276 to North of Graveyard Fields Overlook",
      "status": "closed",
      "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "notes": "Maintenance Closure",
      "gated": true
     }
    },
@@ -3449,7 +3449,7 @@
      "crossroads": "North of Graveyard Fields Overlook to USFS Road 816 (Black Balsam)",
      "status": "closed",
      "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "notes": "Maintenance Closure",
      "gated": true
     }
    },
@@ -3489,7 +3489,7 @@
      "crossroads": "USFS Road 816 (Black Balsam) to Beech Gap (NC Route 215)",
      "status": "closed",
      "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "notes": "Maintenance Closure",
      "gated": true
     }
    },
@@ -3591,9 +3591,9 @@
      "mp_end": 443.0,
      "length_mi": 19.8,
      "crossroads": "Beech Gap (NC Route 215) to Balsam Gap (US Route 23/74)",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -3667,9 +3667,9 @@
      "mp_end": 455.7,
      "length_mi": 12.7,
      "crossroads": "Balsam Gap (US Route 23/74) to Soco Gap (US Route 19)",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -3751,9 +3751,9 @@
      "mp_end": 469.1,
      "length_mi": 13.4,
      "crossroads": "Soco Gap (US Route 19) to US Route 441 thru Great Smoky Mtns. NP",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    }
