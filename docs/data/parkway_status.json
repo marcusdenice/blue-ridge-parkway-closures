@@ -1,40 +1,40 @@
 {
- "run_date": "2026-12-03",
- "fetched_at": "2026-12-03 14:00:21.922660",
- "nps_as_of": "7:00 A.M, Thursday, December 3, 2026",
+ "run_date": "2026-12-04",
+ "fetched_at": "2026-12-04 14:00:21.079851",
+ "nps_as_of": "7:40 A.M, Friday, December 4, 2026",
  "summary": {
   "NC": {
-   "run_date": "2026-12-03",
-   "fetched_at": "2026-12-03 14:00:21.922660",
-   "nps_as_of": "7:00 A.M, Thursday, December 3, 2026",
+   "run_date": "2026-12-04",
+   "fetched_at": "2026-12-04 14:00:21.079851",
+   "nps_as_of": "7:40 A.M, Friday, December 4, 2026",
    "scope": "NC",
    "sections": 43,
    "miles_total": 252.1,
-   "miles_open": 138.9,
+   "miles_open": 150.0,
    "miles_reduced": 31.6,
-   "miles_closed": 81.6,
+   "miles_closed": 70.5,
    "miles_unknown": 0.0,
-   "pct_open": 55.1,
-   "pct_passable": 67.6
+   "pct_open": 59.5,
+   "pct_passable": 72.0
   },
   "ALL": {
-   "run_date": "2026-12-03",
-   "fetched_at": "2026-12-03 14:00:21.922660",
-   "nps_as_of": "7:00 A.M, Thursday, December 3, 2026",
+   "run_date": "2026-12-04",
+   "fetched_at": "2026-12-04 14:00:21.079851",
+   "nps_as_of": "7:40 A.M, Friday, December 4, 2026",
    "scope": "ALL",
    "sections": 66,
    "miles_total": 469.0,
-   "miles_open": 313.2,
+   "miles_open": 324.3,
    "miles_reduced": 31.6,
-   "miles_closed": 124.2,
+   "miles_closed": 113.1,
    "miles_unknown": 0.0,
-   "pct_open": 66.8,
-   "pct_passable": 73.5
+   "pct_open": 69.1,
+   "pct_passable": 75.9
   },
   "VA": {
-   "run_date": "2026-12-03",
-   "fetched_at": "2026-12-03 14:00:21.922660",
-   "nps_as_of": "7:00 A.M, Thursday, December 3, 2026",
+   "run_date": "2026-12-04",
+   "fetched_at": "2026-12-04 14:00:21.079851",
+   "nps_as_of": "7:40 A.M, Friday, December 4, 2026",
    "scope": "VA",
    "sections": 23,
    "miles_total": 216.9,
@@ -513,7 +513,7 @@
      "crossroads": "US Route 60 to VA Route 130 (Elon Road)",
      "status": "open",
      "status_raw": "Open",
-     "notes": "",
+     "notes": "Intermittent, short-duration traffic stops may occur near MP 56.1 for construction-equipment crossings.",
      "gated": true
     }
    },
@@ -2767,9 +2767,9 @@
      "mp_end": 355.3,
      "length_mi": 11.1,
      "crossroads": "NC Highway 80 to Mount Mitchell State Park",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
