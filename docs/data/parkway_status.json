@@ -1,12 +1,12 @@
 {
- "run_date": "2026-12-04",
- "fetched_at": "2026-12-04 14:00:21.079851",
- "nps_as_of": "7:40 A.M, Friday, December 4, 2026",
+ "run_date": "2026-12-05",
+ "fetched_at": "2026-12-05 14:00:15.861633",
+ "nps_as_of": "3:40 P.M, Friday, December 4, 2026",
  "summary": {
   "NC": {
-   "run_date": "2026-12-04",
-   "fetched_at": "2026-12-04 14:00:21.079851",
-   "nps_as_of": "7:40 A.M, Friday, December 4, 2026",
+   "run_date": "2026-12-05",
+   "fetched_at": "2026-12-05 14:00:15.861633",
+   "nps_as_of": "3:40 P.M, Friday, December 4, 2026",
    "scope": "NC",
    "sections": 43,
    "miles_total": 252.1,
@@ -18,32 +18,32 @@
    "pct_passable": 72.0
   },
   "ALL": {
-   "run_date": "2026-12-04",
-   "fetched_at": "2026-12-04 14:00:21.079851",
-   "nps_as_of": "7:40 A.M, Friday, December 4, 2026",
+   "run_date": "2026-12-05",
+   "fetched_at": "2026-12-05 14:00:15.861633",
+   "nps_as_of": "3:40 P.M, Friday, December 4, 2026",
    "scope": "ALL",
    "sections": 66,
    "miles_total": 469.0,
-   "miles_open": 324.3,
+   "miles_open": 330.9,
    "miles_reduced": 31.6,
-   "miles_closed": 113.1,
+   "miles_closed": 106.5,
    "miles_unknown": 0.0,
-   "pct_open": 69.1,
-   "pct_passable": 75.9
+   "pct_open": 70.6,
+   "pct_passable": 77.3
   },
   "VA": {
-   "run_date": "2026-12-04",
-   "fetched_at": "2026-12-04 14:00:21.079851",
-   "nps_as_of": "7:40 A.M, Friday, December 4, 2026",
+   "run_date": "2026-12-05",
+   "fetched_at": "2026-12-05 14:00:15.861633",
+   "nps_as_of": "3:40 P.M, Friday, December 4, 2026",
    "scope": "VA",
    "sections": 23,
    "miles_total": 216.9,
-   "miles_open": 174.3,
+   "miles_open": 180.9,
    "miles_reduced": 0.0,
-   "miles_closed": 42.6,
+   "miles_closed": 36.0,
    "miles_unknown": 0.0,
-   "pct_open": 80.4,
-   "pct_passable": 80.4
+   "pct_open": 83.4,
+   "pct_passable": 83.4
   }
  },
  "sections": {
@@ -879,9 +879,9 @@
      "mp_end": 112.4,
      "length_mi": 6.6,
      "crossroads": "US Route 460 to VA Route 24 (Washington Avenue)",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Temporary closure for boom axe operations.",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
