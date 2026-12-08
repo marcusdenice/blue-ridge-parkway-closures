@@ -1,49 +1,49 @@
 {
- "run_date": "2026-12-07",
- "fetched_at": "2026-12-07 14:00:24.966519",
- "nps_as_of": "8:29 A.M, Monday, December 7, 2026",
+ "run_date": "2026-12-08",
+ "fetched_at": "2026-12-08 14:00:25.988439",
+ "nps_as_of": "6:53 A.M, Tuesday, December 8, 2026",
  "summary": {
   "NC": {
-   "run_date": "2026-12-07",
-   "fetched_at": "2026-12-07 14:00:24.966519",
-   "nps_as_of": "8:29 A.M, Monday, December 7, 2026",
+   "run_date": "2026-12-08",
+   "fetched_at": "2026-12-08 14:00:25.988439",
+   "nps_as_of": "6:53 A.M, Tuesday, December 8, 2026",
    "scope": "NC",
    "sections": 43,
    "miles_total": 252.1,
-   "miles_open": 143.3,
+   "miles_open": 183.8,
    "miles_reduced": 31.6,
-   "miles_closed": 77.2,
+   "miles_closed": 36.7,
    "miles_unknown": 0.0,
-   "pct_open": 56.8,
-   "pct_passable": 69.4
+   "pct_open": 72.9,
+   "pct_passable": 85.4
   },
   "ALL": {
-   "run_date": "2026-12-07",
-   "fetched_at": "2026-12-07 14:00:24.966519",
-   "nps_as_of": "8:29 A.M, Monday, December 7, 2026",
+   "run_date": "2026-12-08",
+   "fetched_at": "2026-12-08 14:00:25.988439",
+   "nps_as_of": "6:53 A.M, Tuesday, December 8, 2026",
    "scope": "ALL",
    "sections": 66,
    "miles_total": 469.0,
-   "miles_open": 324.2,
+   "miles_open": 358.1,
    "miles_reduced": 31.6,
-   "miles_closed": 113.2,
+   "miles_closed": 79.3,
    "miles_unknown": 0.0,
-   "pct_open": 69.1,
-   "pct_passable": 75.9
+   "pct_open": 76.4,
+   "pct_passable": 83.1
   },
   "VA": {
-   "run_date": "2026-12-07",
-   "fetched_at": "2026-12-07 14:00:24.966519",
-   "nps_as_of": "8:29 A.M, Monday, December 7, 2026",
+   "run_date": "2026-12-08",
+   "fetched_at": "2026-12-08 14:00:25.988439",
+   "nps_as_of": "6:53 A.M, Tuesday, December 8, 2026",
    "scope": "VA",
    "sections": 23,
    "miles_total": 216.9,
-   "miles_open": 180.9,
+   "miles_open": 174.3,
    "miles_reduced": 0.0,
-   "miles_closed": 36.0,
+   "miles_closed": 42.6,
    "miles_unknown": 0.0,
-   "pct_open": 83.4,
-   "pct_passable": 83.4
+   "pct_open": 80.4,
+   "pct_passable": 80.4
   }
  },
  "sections": {
@@ -879,9 +879,9 @@
      "mp_end": 112.4,
      "length_mi": 6.6,
      "crossroads": "US Route 460 to VA Route 24 (Washington Avenue)",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Temporary closure for winter maintenance activities.",
      "gated": true
     }
    },
@@ -1182,7 +1182,7 @@
      "mp_start": 135.9,
      "mp_end": 167.2,
      "length_mi": 31.3,
-     "crossroads": "Adney Gap to Rocky Knob Maintenace Area",
+     "crossroads": "Adney Gap to Rocky Knob Maintenance Area",
      "status": "open",
      "status_raw": "Ungated*",
      "notes": "",
@@ -1222,7 +1222,7 @@
      "mp_start": 167.2,
      "mp_end": 170.3,
      "length_mi": 3.1,
-     "crossroads": "Rocky Knob Maintenace Area to VA Route 720 (Old Fields Rd), including Rocky Knob Picnic Area",
+     "crossroads": "Rocky Knob Maintenance Area to VA Route 720 (Old Fields Rd), including Rocky Knob Picnic Area",
      "status": "open",
      "status_raw": "Open",
      "notes": "",
@@ -1623,9 +1623,9 @@
      "mp_end": 229.7,
      "length_mi": 12.8,
      "crossroads": "State Line to US-21",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -1699,9 +1699,9 @@
      "mp_end": 241.1,
      "length_mi": 11.4,
      "crossroads": "US-21 to Doughton Park Recreation Area and The Blufs Restaurant",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -1759,9 +1759,9 @@
      "mp_end": 249.3,
      "length_mi": 8.2,
      "crossroads": "NC-18 to S. Laurel Fork Rd/Rte 1613",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather Closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -2931,9 +2931,9 @@
      "mp_end": 375.7,
      "length_mi": 8.1,
      "crossroads": "North of Craggy Gardens Picnic Area to Bull Gap (North of Elk Mountain/Ox Creek Road)",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Road Maintenance",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
