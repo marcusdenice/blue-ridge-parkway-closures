@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vermont Executive Branch Position Vacancies</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+<style>
+  /* ---- Colors by role (light), swapped for dark below ---- */
+  :root {
+    color-scheme: light;
+    --surface-0: #f6f6f4;      /* page */
+    --surface-1: #ffffff;      /* cards */
+    --border:    #e2e2de;
+    --grid:      #ececec;
+    --text-primary:   #191919;
+    --text-secondary: #5f5f5f;
+    --selected:  #257de0;      /* the department you picked */
+    --statewide: #8a8a8a;      /* statewide reference */
+    --better:    #1b64be;      /* diverging: below statewide */
+    --worse:     #dc3c3d;      /* diverging: above statewide */
+    --inline:    #a3a3a3;      /* diverging midpoint */
+    --funnel:    #b9b9b9;
+    --row-hover: #f1f5fb;
+    --row-selected: #e3eefb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface-0: #121212;
+      --surface-1: #1c1c1c;
+      --border:    #2e2e2e;
+      --grid:      #2a2a2a;
+      --text-primary:   #efefef;
+      --text-secondary: #a3a3a3;
+      --selected:  #338ced;
+      --statewide: #9c9c9c;
+      --better:    #519ced;
+      --worse:     #eb6263;
+      --inline:    #6b6b6b;
+      --funnel:    #555555;
+      --row-hover: #222a35;
+      --row-selected: #1f3148;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--surface-0);
+    color: var(--text-primary);
+  }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 16px; margin: 0 0 2px; }
+  .sub, .note { color: var(--text-secondary); font-size: 13px; }
+  .sub { margin: 0 0 20px; }
+  .note { margin: 6px 0 0; }
+
+  /* ---- Filter row ---- */
+  .controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .controls label { font-weight: 600; font-size: 14px; }
+  select {
+    font: inherit; padding: 7px 10px; min-width: 320px; max-width: 100%;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface-1); color: var(--text-primary);
+  }
+
+  /* ---- Cards ---- */
+  .card {
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .kpi .label { color: var(--text-secondary); font-size: 13px; }
+  .kpi .value { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .kpi .detail { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+
+  .compare { display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .compare p { margin: 0; flex: 1 1 280px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--border); color: var(--text-primary);
+  }
+  .badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+  .badge.Worse   { --dot: var(--worse); }
+  .badge.Better  { --dot: var(--better); }
+  .badge.In-line { --dot: var(--inline); }
+
+  .grid2 { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; margin-bottom: 12px; }
+  .chart-box { position: relative; height: 280px; margin-top: 10px; }
+  .chart-box.tall { height: 380px; }
+
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch-line { width: 18px; height: 0; border-top: 2px solid var(--c); }
+  .swatch-line.dashed { border-top-style: dashed; }
+  .swatch-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+
+  /* ---- Table ---- */
+  .table-wrap { max-height: 520px; overflow: auto; margin-top: 10px; border-top: 1px solid var(--border); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 7px 10px; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  th {
+    position: sticky; top: 0; background: var(--surface-1); z-index: 1;
+    font-size: 12px; color: var(--text-secondary); font-weight: 600;
+    border-bottom: 1px solid var(--border); cursor: pointer; user-select: none;
+  }
+  th[aria-sort="ascending"]::after  { content: " ▲"; }
+  th[aria-sort="descending"]::after { content: " ▼"; }
+  td { border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: var(--row-hover); }
+  tbody tr.selected { background: var(--row-selected); }
+
+  footer { margin-top: 20px; color: var(--text-secondary); font-size: 12px; }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid2 { grid-template-columns: 1fr; }
+    select { min-width: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vermont Executive Branch Position Vacancies</h1>
+  <p class="sub" id="subtitle">Loading…</p>
+
+  <div class="controls">
+    <label for="dept">Department</label>
+    <select id="dept"></select>
+  </div>
+
+  <!-- Key metrics for the latest month -->
+  <section class="kpis" aria-label="Key metrics">
+    <div class="card kpi"><div class="label">Vacancy rate</div><div class="value" id="k-rate">–</div><div class="detail" id="k-rate-d"></div></div>
+    <div class="card kpi"><div class="label">Vacant positions</div><div class="value" id="k-vacant">–</div><div class="detail" id="k-vacant-d"></div></div>
+    <div class="card kpi"><div class="label">Filled positions</div><div class="value" id="k-filled">–</div><div class="detail" id="k-filled-d"></div></div>
+    <div class="card kpi"><div class="label">Total positions</div><div class="value" id="k-total">–</div><div class="detail" id="k-total-d"></div></div>
+    <div class="card kpi"><div class="label">Change vs previous report</div><div class="value" id="k-change">–</div><div class="detail" id="k-change-d"></div></div>
+  </section>
+
+  <!-- Comparison with statewide over the whole period -->
+  <section class="card compare" id="compare" aria-live="polite"></section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2 id="trend-title">Vacancy rate by month</h2>
+      <div class="legend" id="trend-legend"></div>
+      <div class="chart-box"><canvas id="trend" aria-label="Line chart of vacancy rate by month"></canvas></div>
+      <p class="note" id="trend-note"></p>
+    </div>
+    <div class="card">
+      <h2 id="vacant-title">Vacant positions by month</h2>
+      <div class="chart-box"><canvas id="vacant" aria-label="Bar chart of vacant positions by month"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Total positions: is the department growing or shrinking? -->
+  <section class="card" style="margin-bottom:12px">
+    <h2 id="total-title">Total positions by month</h2>
+    <p class="note" id="total-note"></p>
+    <div class="chart-box" style="height:240px"><canvas id="totalpos" aria-label="Line chart of total positions by month"></canvas></div>
+  </section>
+
+  <section class="card" style="margin-bottom:12px">
+    <h2>Vacancy rate vs department size, whole period</h2>
+    <div class="legend">
+      <span><i class="swatch-dot" style="--c:var(--worse)"></i>Higher than statewide</span>
+      <span><i class="swatch-dot" style="--c:var(--inline)"></i>In line with statewide</span>
+      <span><i class="swatch-dot" style="--c:var(--better)"></i>Lower than statewide</span>
+      <span><i class="swatch-line" style="--c:var(--statewide)"></i>Statewide rate</span>
+      <span><i class="swatch-line dashed" style="--c:var(--funnel)"></i>Range expected by chance</span>
+    </div>
+    <div class="chart-box tall"><canvas id="funnel" aria-label="Scatter chart of each department's vacancy rate against its size"></canvas></div>
+    <p class="note">Each dot is a department. Small departments swing a lot by chance, so the expected range is wide on the
+      left and narrows for large departments. Dots outside the dashed lines differ from statewide by more than chance.
+      Click a dot to select that department.</p>
+  </section>
+
+  <section class="card">
+    <h2>All departments, whole period</h2>
+    <p class="note" style="margin-top:2px">Click a column to sort; click a row to select the department.</p>
+    <div class="table-wrap">
+      <table id="summary">
+        <thead><tr>
+          <th data-key="department" scope="col">Department</th>
+          <th data-key="avg_total_positions" scope="col">Avg positions</th>
+          <th data-key="pooled_rate_pct" scope="col">Vacancy rate</th>
+          <th data-key="diff_from_statewide_pp" scope="col">vs statewide (pts)</th>
+          <th data-key="comparison" scope="col">Comparison</th>
+          <th data-key="months_above_statewide" scope="col">Months above statewide</th>
+          <th data-key="change_pp" scope="col">Change, first vs last 3 months (pts)</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p id="source"></p>
+    <p>Vacancy rate = vacant ÷ total positions. Rates over several months or departments add up vacancies and positions
+      first, then divide. "Comparison" uses a 95% confidence range based on each department's average size.
+      Public Safety is reported as two units (Civilian and Sworn); State's Attorneys and Sheriffs are combined.</p>
+  </footer>
+</main>
+
+<script>
+// ---------------------------------------------------------------------------
+// Data files written by the Databricks export notebook
+// ---------------------------------------------------------------------------
+const FILES = {
+  meta:      "data/meta.json",
+  statewide: "data/statewide_month.json",
+  deptMonth: "data/department_month.json",
+  summary:   "data/department_summary.json",
+};
+const ALL = "__all__";
+
+const css  = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const $    = id => document.getElementById(id);
+const fmt  = n => n == null ? "–" : Math.round(n).toLocaleString("en-US");
+const pct  = (n, d = 1) => n == null ? "–" : n.toFixed(d) + "%";
+const pts  = (n, d = 1) => {            // +1.2 pts / −0.4 pts / 0.0 pts (sign after rounding)
+  if (n == null) return "–";
+  const r = Number(n.toFixed(d));
+  return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(d) + " pts";
+};
+const monthLabel = iso => new Date(iso + "T00:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" });
+
+let D = {};            // loaded data
+let months = [];       // every month from first to last, including gaps
+let selected = ALL;
+let charts = {};
+let sortState = { key: "diff_from_statewide_pp", dir: "descending" };
+
+// Every month-end between first and last, so a missing report shows as a gap
+function monthRange(firstIso, lastIso) {
+  const out = [];
+  let d = new Date(firstIso + "T00:00:00");
+  const end = new Date(lastIso + "T00:00:00");
+  while (d <= end) {
+    const last = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+    out.push(last.toISOString().slice(0, 10));
+    d = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+  }
+  return out;
+}
+
+// 95% Wilson confidence range (rate as a fraction, n = positions)
+function wilson(p, n, z = 1.96) {
+  const denom = 1 + z * z / n;
+  const center = (p + z * z / (2 * n)) / denom;
+  const half = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom;
+  return [center - half, center + half];
+}
+
+// Funnel lines: for a department of size n, the rate at which its Wilson range
+// stops overlapping the statewide rate. Matches the Better/Worse labels exactly.
+function funnelBounds(p0, n) {
+  const solve = (test) => {           // bisection on rate in [0, 1]
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; test(mid) ? (hi = mid) : (lo = mid); }
+    return (lo + hi) / 2;
+  };
+  const upper = solve(r => wilson(r, n)[0] > p0);   // lowest rate labeled "Worse"
+  const lower = solve(r => wilson(r, n)[1] >= p0);  // highest rate labeled "Better"
+  return [lower, upper];
+}
+
+// ---------------------------------------------------------------------------
+// Load
+// ---------------------------------------------------------------------------
+async function load() {
+  const entries = await Promise.all(Object.entries(FILES).map(async ([k, url]) => {
+    const r = await fetch(url, { cache: "no-cache" });
+    if (!r.ok) throw new Error(`Could not load ${url} (${r.status})`);
+    return [k, await r.json()];
+  }));
+  D = Object.fromEntries(entries);
+  D.statewide.sort((a, b) => a.report_month.localeCompare(b.report_month));
+  months = monthRange(D.statewide[0].report_month, D.statewide.at(-1).report_month);
+
+  $("subtitle").textContent =
+    `Filled and vacant positions by department, monthly from ${monthLabel(months[0])} to ${monthLabel(months.at(-1))}. ` +
+    `Data as of ${monthLabel(D.meta.data_as_of)}.`;
+  $("source").textContent = `Source: ${D.meta.source}. Updated ${new Date(D.meta.generated_at).toLocaleDateString("en-US", { dateStyle: "medium" })}.`;
+
+  // Department dropdown
+  const sel = $("dept");
+  sel.add(new Option("All departments (statewide)", ALL));
+  [...D.summary].sort((a, b) => a.department.localeCompare(b.department))
+    .forEach(s => sel.add(new Option(s.department, s.department)));
+  sel.addEventListener("change", () => select(sel.value));
+
+  // Table sorting
+  document.querySelectorAll("#summary th").forEach(th => th.addEventListener("click", () => {
+    const key = th.dataset.key;
+    sortState = { key, dir: sortState.key === key && sortState.dir === "descending" ? "ascending" : "descending" };
+    renderTable();
+  }));
+
+  // Start from the URL hash if present (e.g. #Corrections), so views can be shared
+  const fromHash = decodeURIComponent(location.hash.slice(1));
+  select(D.summary.some(s => s.department === fromHash) ? fromHash : ALL);
+}
+
+function select(dept) {
+  selected = dept;
+  $("dept").value = dept;
+  history.replaceState(null, "", dept === ALL ? location.pathname : "#" + encodeURIComponent(dept));
+  render();
+}
+
+// ---------------------------------------------------------------------------
+// Render
+// ---------------------------------------------------------------------------
+function seriesFor(dept) {
+  const rows = dept === ALL ? D.statewide : D.deptMonth.filter(r => r.department === dept);
+  const byMonth = Object.fromEntries(rows.map(r => [r.report_month, r]));
+  return months.map(m => byMonth[m] || null);    // null = no report that month
+}
+
+function render() {
+  const isAll = selected === ALL;
+  const rows = seriesFor(selected).filter(Boolean);
+  const latest = rows.at(-1), prev = rows.at(-2);
+  const name = isAll ? "All departments" : selected;
+
+  // ---- KPI tiles ----
+  $("k-rate").textContent   = pct(latest.vacancy_rate_pct);
+  $("k-rate-d").textContent = monthLabel(latest.report_month);
+  $("k-vacant").textContent = fmt(latest.vacant);
+  $("k-vacant-d").textContent = prev ? `${latest.vacant - prev.vacant >= 0 ? "+" : "−"}${fmt(Math.abs(latest.vacant - prev.vacant))} vs ${monthLabel(prev.report_month)}` : "";
+  $("k-filled").textContent = fmt(latest.filled);
+  $("k-filled-d").textContent = prev ? `${latest.filled - prev.filled >= 0 ? "+" : "−"}${fmt(Math.abs(latest.filled - prev.filled))} vs ${monthLabel(prev.report_month)}` : "";
+  $("k-total").textContent  = fmt(latest.total_positions);
+  $("k-total-d").textContent = prev ? `${latest.total_positions - prev.total_positions >= 0 ? "+" : "−"}${fmt(Math.abs(latest.total_positions - prev.total_positions))} vs ${monthLabel(prev.report_month)}` : "";
+  $("k-change").textContent = prev ? pts(latest.vacancy_rate_pct - prev.vacancy_rate_pct) : "–";
+  $("k-change-d").textContent = prev ? `${pct(prev.vacancy_rate_pct)} in ${monthLabel(prev.report_month)}` : "";
+
+  // ---- Comparison strip ----
+  const sw = D.statewide;
+  const swRate = sw.reduce((a, r) => a + r.vacant, 0) / sw.reduce((a, r) => a + r.total_positions, 0) * 100;
+  if (isAll) {
+    const first3 = sw.slice(0, 3), last3 = sw.slice(-3);
+    const r3 = a => a.reduce((s, r) => s + r.vacant, 0) / a.reduce((s, r) => s + r.total_positions, 0) * 100;
+    $("compare").innerHTML =
+      `<p><strong>Statewide vacancy rate over the period: ${pct(swRate, 2)}</strong>. ` +
+      `Last 3 reports ${pct(r3(last3))} vs first 3 reports ${pct(r3(first3))} ` +
+      `(${pts(r3(last3) - r3(first3))}). Select a department to compare it with statewide.</p>`;
+  } else {
+    const s = D.summary.find(x => x.department === selected);
+    const cls = s.comparison.replace(" ", "-");
+    const word = { Worse: "higher than", Better: "lower than", "In line": "in line with" }[s.comparison];
+    $("compare").innerHTML =
+      `<span class="badge ${cls}">${s.comparison}</span>` +
+      `<p><strong>${pct(s.pooled_rate_pct)}</strong> over ${s.months_reported} months, ${word} statewide ` +
+      `(${pct(swRate)}, ${pts(s.diff_from_statewide_pp)}). 95% range ${pct(s.ci_low_pct)}–${pct(s.ci_high_pct)}. ` +
+      `Above statewide in ${s.months_above_statewide} of ${s.months_reported} months. ` +
+      `Last 3 reports vs first 3: ${pts(s.change_pp)}.</p>`;
+  }
+
+  renderTrend(name, isAll);
+  renderVacant(name);
+  renderTotal(name);
+  renderFunnel(swRate / 100);
+  renderTable();
+}
+
+const baseOptions = () => ({
+  responsive: true, maintainAspectRatio: false, animation: false,
+  interaction: { mode: "index", intersect: false },
+  plugins: {
+    legend: { display: false },
+    tooltip: { backgroundColor: css("--surface-1"), titleColor: css("--text-primary"), bodyColor: css("--text-primary"),
+               borderColor: css("--border"), borderWidth: 1, padding: 10 },
+  },
+  scales: {
+    x: { grid: { display: false }, ticks: { color: css("--text-secondary"), maxRotation: 0, autoSkipPadding: 12 },
+         border: { color: css("--border") } },
+    y: { grid: { color: css("--grid") }, ticks: { color: css("--text-secondary") }, border: { display: false } },
+  },
+});
+
+function renderTrend(name, isAll) {
+  const own = seriesFor(selected);
+  const sw  = seriesFor(ALL);
+  const swPeriod = D.statewide[0].period_mean_rate_pct;
+
+  const datasets = isAll
+    ? [
+        { label: "Statewide", data: own.map(r => r?.vacancy_rate_pct ?? null), borderColor: css("--selected") },
+        { label: "Average over period", data: months.map(() => swPeriod), borderColor: css("--statewide"), borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 0 },
+      ]
+    : [
+        { label: name, data: own.map(r => r?.vacancy_rate_pct ?? null), borderColor: css("--selected") },
+        { label: "Statewide", data: sw.map(r => r?.vacancy_rate_pct ?? null), borderColor: css("--statewide"), borderDash: [5, 4] },
+      ];
+  datasets.forEach(d => Object.assign(d, { borderWidth: 2, pointRadius: d.pointRadius ?? 2.5, pointHoverRadius: d.pointHoverRadius ?? 5,
+                                           pointBackgroundColor: d.borderColor, spanGaps: false, tension: 0 }));
+
+  $("trend-title").textContent = `Vacancy rate by month: ${name}`;
+  $("trend-legend").innerHTML = datasets.map(d =>
+    `<span><i class="swatch-line${d.borderDash ? " dashed" : ""}" style="--c:${d.borderColor}"></i>${d.label}</span>`).join("");
+
+  const missing = months.filter((m, i) => !sw[i]).map(monthLabel);
+  $("trend-note").textContent = missing.length ? `No report for ${missing.join(", ")}; shown as a gap.` : "";
+
+  const opts = baseOptions();
+  opts.scales.y.beginAtZero = true;
+  opts.scales.y.ticks.callback = v => v + "%";
+  opts.plugins.tooltip.callbacks = { label: c => c.raw == null ? null : ` ${c.dataset.label}: ${pct(c.raw)}` };
+
+  charts.trend?.destroy();
+  charts.trend = new Chart($("trend"), { type: "line", data: { labels: months.map(monthLabel), datasets }, options: opts });
+}
+
+function renderVacant(name) {
+  const own = seriesFor(selected);
+  $("vacant-title").textContent = `Vacant positions by month: ${name}`;
+  const opts = baseOptions();
+  opts.scales.y.beginAtZero = true;
+  opts.scales.y.ticks.precision = 0;
+  opts.plugins.tooltip.callbacks = {
+    label: c => { const r = own[c.dataIndex]; return r ? ` ${fmt(r.vacant)} vacant of ${fmt(r.total_positions)} (${pct(r.vacancy_rate_pct)})` : " No report"; },
+  };
+  charts.vacant?.destroy();
+  charts.vacant = new Chart($("vacant"), {
+    type: "bar",
+    data: { labels: months.map(monthLabel),
+            datasets: [{ label: "Vacant", data: own.map(r => r?.vacant ?? null), backgroundColor: css("--selected"),
+                         borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: "bottom", maxBarThickness: 28 }] },
+    options: opts,
+  });
+}
+
+function renderTotal(name) {
+  const own = seriesFor(selected);
+  const rows = own.filter(Boolean);
+  const first = rows[0], last = rows.at(-1);
+  const diff = last.total_positions - first.total_positions;
+  const diffPct = diff / first.total_positions * 100;
+  const sign = diff > 0 ? "+" : diff < 0 ? "−" : "";
+
+  $("total-title").textContent = `Total positions by month: ${name}`;
+  $("total-note").textContent =
+    `${fmt(first.total_positions)} in ${monthLabel(first.report_month)} → ${fmt(last.total_positions)} in ` +
+    `${monthLabel(last.report_month)} (${sign}${fmt(Math.abs(diff))}, ${sign}${Math.abs(diffPct).toFixed(1)}%). ` +
+    `The axis doesn't start at zero, so small changes are visible.`;
+
+  const opts = baseOptions();
+  opts.scales.y.beginAtZero = false;
+  opts.scales.y.grace = "10%";            // breathing room above and below the line
+  opts.scales.y.ticks.precision = 0;
+  opts.scales.y.ticks.callback = v => v.toLocaleString("en-US");
+  opts.plugins.tooltip.callbacks = {
+    label: c => {
+      const r = own[c.dataIndex];
+      if (!r) return null;
+      const prev = own.slice(0, c.dataIndex).filter(Boolean).at(-1);
+      const ch = prev ? r.total_positions - prev.total_positions : null;
+      return ` ${fmt(r.total_positions)} positions` +
+             (ch == null ? "" : ` (${ch > 0 ? "+" : ch < 0 ? "−" : "±"}${fmt(Math.abs(ch))} vs ${monthLabel(prev.report_month)})`);
+    },
+  };
+
+  charts.total?.destroy();
+  charts.total = new Chart($("totalpos"), {
+    type: "line",
+    data: { labels: months.map(monthLabel),
+            datasets: [{ label: "Total positions", data: own.map(r => r?.total_positions ?? null),
+                         borderColor: css("--selected"), pointBackgroundColor: css("--selected"),
+                         borderWidth: 2, pointRadius: 2.5, pointHoverRadius: 5, spanGaps: false, tension: 0 }] },
+    options: opts,
+  });
+}
+
+const LOG_TICKS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+
+function renderFunnel(p0) {
+  const color = { Worse: css("--worse"), Better: css("--better"), "In line": css("--inline") };
+  const sizes = D.summary.map(s => s.avg_total_positions);
+  const nMin = Math.max(1, Math.min(...sizes) * 0.8), nMax = Math.max(...sizes) * 1.25;
+
+  // Funnel lines on a log grid of department sizes
+  const grid = Array.from({ length: 80 }, (_, i) => nMin * Math.pow(nMax / nMin, i / 79));
+  const bounds = grid.map(n => [n, ...funnelBounds(p0, n)]);
+
+  const dots = D.summary.map(s => ({ x: s.avg_total_positions, y: s.pooled_rate_pct, s }));
+  const isSel = d => d.s.department === selected;
+
+  const line = (data, extra) => ({ type: "line", data, borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 0, tension: 0, ...extra });
+  const datasets = [
+    { type: "scatter", label: "Departments", data: dots,
+      backgroundColor: dots.map(d => color[d.s.comparison]),
+      borderColor: dots.map(d => isSel(d) ? css("--text-primary") : css("--surface-1")),
+      borderWidth: dots.map(d => isSel(d) ? 2.5 : 1.5),
+      pointRadius: dots.map(d => isSel(d) ? 8 : 5), pointHoverRadius: 8 },
+    line(bounds.map(([n, , hi]) => ({ x: n, y: Math.min(hi * 100, 100) })), { borderColor: css("--funnel"), borderDash: [5, 4], label: "upper" }),
+    line(bounds.map(([n, lo]) => ({ x: n, y: lo * 100 })), { borderColor: css("--funnel"), borderDash: [5, 4], label: "lower" }),
+    line([{ x: nMin, y: p0 * 100 }, { x: nMax, y: p0 * 100 }], { borderColor: css("--statewide"), label: "statewide" }),
+  ];
+
+  const opts = baseOptions();
+  opts.interaction = { mode: "nearest", intersect: true };
+  opts.scales.x = { type: "logarithmic", min: nMin, max: nMax,
+    title: { display: true, text: "Average positions (log scale)", color: css("--text-secondary") },
+    border: { display: false },
+    grid: { color: c => LOG_TICKS.includes(c.tick?.value) ? css("--grid") : "transparent" },
+    ticks: { color: css("--text-secondary"), callback: v => LOG_TICKS.includes(v) ? v.toLocaleString() : "" } };
+  opts.scales.y.min = 0;
+  opts.scales.y.suggestedMax = 35;
+  opts.scales.y.ticks.callback = v => v + "%";
+  opts.scales.y.title = { display: true, text: "Vacancy rate over the period", color: css("--text-secondary") };
+  opts.plugins.tooltip.filter = c => c.datasetIndex === 0;
+  opts.plugins.tooltip.callbacks = {
+    title: items => items[0]?.raw.s.department,
+    label: c => { const s = c.raw.s; return [` ${pct(s.pooled_rate_pct)} vacant, ~${fmt(s.avg_total_positions)} positions`, ` ${s.comparison} (${pts(s.diff_from_statewide_pp)} vs statewide)`]; },
+  };
+  opts.onClick = (evt, els) => { const el = els.find(e => e.datasetIndex === 0); if (el) select(dots[el.index].s.department); };
+  opts.onHover = (evt, els) => { evt.native.target.style.cursor = els.some(e => e.datasetIndex === 0) ? "pointer" : "default"; };
+
+  // Label the selected department next to its dot
+  const labelPlugin = {
+    id: "selLabel",
+    afterDatasetsDraw(chart) {
+      const i = dots.findIndex(isSel);
+      if (i < 0) return;
+      const pt = chart.getDatasetMeta(0).data[i];
+      const ctx = chart.ctx;
+      ctx.save();
+      ctx.font = "600 12px system-ui, sans-serif";
+      ctx.fillStyle = css("--text-primary");
+      const text = selected;
+      const w = ctx.measureText(text).width;
+      const right = pt.x + 12 + w < chart.chartArea.right;
+      ctx.textAlign = right ? "left" : "right";
+      ctx.textBaseline = "middle";
+      ctx.strokeStyle = css("--surface-1");   // halo so the label stays readable over other dots
+      ctx.lineWidth = 4;
+      ctx.lineJoin = "round";
+      ctx.strokeText(text, pt.x + (right ? 12 : -12), pt.y);
+      ctx.fillText(text, pt.x + (right ? 12 : -12), pt.y);
+      ctx.restore();
+    },
+  };
+
+  charts.funnel?.destroy();
+  charts.funnel = new Chart($("funnel"), { data: { datasets }, options: opts, plugins: [labelPlugin] });
+}
+
+function renderTable() {
+  const { key, dir } = sortState;
+  const rows = [...D.summary].sort((a, b) => {
+    const v = typeof a[key] === "string" ? a[key].localeCompare(b[key]) : (a[key] ?? -Infinity) - (b[key] ?? -Infinity);
+    return dir === "ascending" ? v : -v;
+  });
+  document.querySelectorAll("#summary th").forEach(th =>
+    th.dataset.key === key ? th.setAttribute("aria-sort", dir) : th.removeAttribute("aria-sort"));
+
+  const tbody = document.querySelector("#summary tbody");
+  tbody.innerHTML = rows.map(s => `
+    <tr data-dept="${s.department.replace(/"/g, "&quot;")}" class="${s.department === selected ? "selected" : ""}">
+      <td>${s.department}</td>
+      <td>${fmt(s.avg_total_positions)}</td>
+      <td>${pct(s.pooled_rate_pct)}</td>
+      <td>${pts(s.diff_from_statewide_pp)}</td>
+      <td><span class="badge ${s.comparison.replace(" ", "-")}">${s.comparison}</span></td>
+      <td>${s.months_above_statewide} of ${s.months_reported}</td>
+      <td>${pts(s.change_pp)}</td>
+    </tr>`).join("");
+  tbody.querySelectorAll("tr").forEach(tr => tr.addEventListener("click", () => {
+    select(tr.dataset.dept);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+}
+
+// Redraw charts if the viewer switches light/dark mode
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => D.summary && render());
+
+load().catch(err => {
+  $("subtitle").textContent = "Could not load the data: " + err.message;
+  console.error(err);
+});
+</script>
+</body>
+</html>
