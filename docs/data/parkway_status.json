@@ -1,12 +1,12 @@
 {
- "run_date": "2026-12-11",
- "fetched_at": "2026-12-11 14:00:18.178296",
- "nps_as_of": "7:30 A.M, Friday, December 11, 2026",
+ "run_date": "2026-12-12",
+ "fetched_at": "2026-12-12 14:00:16.096656",
+ "nps_as_of": "7:30 A.M, Saturday, December 12, 2026",
  "summary": {
   "NC": {
-   "run_date": "2026-12-11",
-   "fetched_at": "2026-12-11 14:00:18.178296",
-   "nps_as_of": "7:30 A.M, Friday, December 11, 2026",
+   "run_date": "2026-12-12",
+   "fetched_at": "2026-12-12 14:00:16.096656",
+   "nps_as_of": "7:30 A.M, Saturday, December 12, 2026",
    "scope": "NC",
    "sections": 43,
    "miles_total": 252.1,
@@ -18,32 +18,32 @@
    "pct_passable": 45.8
   },
   "ALL": {
-   "run_date": "2026-12-11",
-   "fetched_at": "2026-12-11 14:00:18.178296",
-   "nps_as_of": "7:30 A.M, Friday, December 11, 2026",
+   "run_date": "2026-12-12",
+   "fetched_at": "2026-12-12 14:00:16.096656",
+   "nps_as_of": "7:30 A.M, Saturday, December 12, 2026",
    "scope": "ALL",
    "sections": 66,
    "miles_total": 469.0,
-   "miles_open": 258.2,
+   "miles_open": 268.3,
    "miles_reduced": 31.6,
-   "miles_closed": 179.2,
+   "miles_closed": 169.1,
    "miles_unknown": 0.0,
-   "pct_open": 55.1,
-   "pct_passable": 61.8
+   "pct_open": 57.2,
+   "pct_passable": 63.9
   },
   "VA": {
-   "run_date": "2026-12-11",
-   "fetched_at": "2026-12-11 14:00:18.178296",
-   "nps_as_of": "7:30 A.M, Friday, December 11, 2026",
+   "run_date": "2026-12-12",
+   "fetched_at": "2026-12-12 14:00:16.096656",
+   "nps_as_of": "7:30 A.M, Saturday, December 12, 2026",
    "scope": "VA",
    "sections": 23,
    "miles_total": 216.9,
-   "miles_open": 174.3,
+   "miles_open": 184.4,
    "miles_reduced": 0.0,
-   "miles_closed": 42.6,
+   "miles_closed": 32.5,
    "miles_unknown": 0.0,
-   "pct_open": 80.4,
-   "pct_passable": 80.4
+   "pct_open": 85.0,
+   "pct_passable": 85.0
   }
  },
  "sections": {
@@ -627,9 +627,9 @@
      "mp_end": 76.4,
      "length_mi": 10.1,
      "crossroads": "VA Route 501 to Apple Orchard Parking Area",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Temporarily closed for winter maintenance activities.",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
