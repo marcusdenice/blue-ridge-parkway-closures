@@ -1,40 +1,40 @@
 {
- "run_date": "2026-12-12",
- "fetched_at": "2026-12-12 14:00:16.096656",
- "nps_as_of": "7:30 A.M, Saturday, December 12, 2026",
+ "run_date": "2026-12-13",
+ "fetched_at": "2026-12-13 14:00:20.511508",
+ "nps_as_of": "7:13 A.M, Sunday, December 13, 2026",
  "summary": {
   "NC": {
-   "run_date": "2026-12-12",
-   "fetched_at": "2026-12-12 14:00:16.096656",
-   "nps_as_of": "7:30 A.M, Saturday, December 12, 2026",
+   "run_date": "2026-12-13",
+   "fetched_at": "2026-12-13 14:00:20.511508",
+   "nps_as_of": "7:13 A.M, Sunday, December 13, 2026",
    "scope": "NC",
    "sections": 43,
    "miles_total": 252.1,
-   "miles_open": 83.9,
+   "miles_open": 110.0,
    "miles_reduced": 31.6,
-   "miles_closed": 136.6,
+   "miles_closed": 110.5,
    "miles_unknown": 0.0,
-   "pct_open": 33.3,
-   "pct_passable": 45.8
+   "pct_open": 43.6,
+   "pct_passable": 56.2
   },
   "ALL": {
-   "run_date": "2026-12-12",
-   "fetched_at": "2026-12-12 14:00:16.096656",
-   "nps_as_of": "7:30 A.M, Saturday, December 12, 2026",
+   "run_date": "2026-12-13",
+   "fetched_at": "2026-12-13 14:00:20.511508",
+   "nps_as_of": "7:13 A.M, Sunday, December 13, 2026",
    "scope": "ALL",
    "sections": 66,
    "miles_total": 469.0,
-   "miles_open": 268.3,
+   "miles_open": 294.4,
    "miles_reduced": 31.6,
-   "miles_closed": 169.1,
+   "miles_closed": 143.0,
    "miles_unknown": 0.0,
-   "pct_open": 57.2,
-   "pct_passable": 63.9
+   "pct_open": 62.8,
+   "pct_passable": 69.5
   },
   "VA": {
-   "run_date": "2026-12-12",
-   "fetched_at": "2026-12-12 14:00:16.096656",
-   "nps_as_of": "7:30 A.M, Saturday, December 12, 2026",
+   "run_date": "2026-12-13",
+   "fetched_at": "2026-12-13 14:00:20.511508",
+   "nps_as_of": "7:13 A.M, Sunday, December 13, 2026",
    "scope": "VA",
    "sections": 23,
    "miles_total": 216.9,
@@ -2051,9 +2051,9 @@
      "mp_end": 288.0,
      "length_mi": 2.5,
      "crossroads": "Bamboo Gap to Aho Gap",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -2123,9 +2123,9 @@
      "mp_end": 292.1,
      "length_mi": 1.3,
      "crossroads": "Green Hill Road to US Highway 321/221 Blowing Rock",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -2159,9 +2159,9 @@
      "mp_end": 294.5,
      "length_mi": 2.4,
      "crossroads": "US Highway 321/221 Blowing Rock to Sandy Flat Gap, including Moses Cone Manor",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -2195,9 +2195,9 @@
      "mp_end": 296.4,
      "length_mi": 1.8,
      "crossroads": "Sandy Flat Gap to Price Park Picnic Area",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -2983,9 +2983,9 @@
      "mp_end": 381.9,
      "length_mi": 6.2,
      "crossroads": "Bull Gap (Elk Mountain/Ox Creek Road) to Folk Art Center",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -3235,9 +3235,9 @@
      "mp_end": 402.7,
      "length_mi": 9.1,
      "crossroads": "NC Route 191 (Brevard Road) to Stoney Bald",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
@@ -3275,9 +3275,9 @@
      "mp_end": 405.5,
      "length_mi": 2.8,
      "crossroads": "Stoney Bald to NC Highway 151 Access Road",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
