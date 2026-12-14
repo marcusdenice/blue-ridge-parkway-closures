@@ -1,40 +1,40 @@
 {
- "run_date": "2026-12-13",
- "fetched_at": "2026-12-13 14:00:20.511508",
- "nps_as_of": "7:13 A.M, Sunday, December 13, 2026",
+ "run_date": "2026-12-14",
+ "fetched_at": "2026-12-14 14:00:16.812313",
+ "nps_as_of": "6:57 A.M, Monday, December 14, 2026",
  "summary": {
   "NC": {
-   "run_date": "2026-12-13",
-   "fetched_at": "2026-12-13 14:00:20.511508",
-   "nps_as_of": "7:13 A.M, Sunday, December 13, 2026",
+   "run_date": "2026-12-14",
+   "fetched_at": "2026-12-14 14:00:16.812313",
+   "nps_as_of": "6:57 A.M, Monday, December 14, 2026",
    "scope": "NC",
    "sections": 43,
    "miles_total": 252.1,
-   "miles_open": 110.0,
+   "miles_open": 118.7,
    "miles_reduced": 31.6,
-   "miles_closed": 110.5,
+   "miles_closed": 101.8,
    "miles_unknown": 0.0,
-   "pct_open": 43.6,
-   "pct_passable": 56.2
+   "pct_open": 47.1,
+   "pct_passable": 59.6
   },
   "ALL": {
-   "run_date": "2026-12-13",
-   "fetched_at": "2026-12-13 14:00:20.511508",
-   "nps_as_of": "7:13 A.M, Sunday, December 13, 2026",
+   "run_date": "2026-12-14",
+   "fetched_at": "2026-12-14 14:00:16.812313",
+   "nps_as_of": "6:57 A.M, Monday, December 14, 2026",
    "scope": "ALL",
    "sections": 66,
    "miles_total": 469.0,
-   "miles_open": 294.4,
+   "miles_open": 303.1,
    "miles_reduced": 31.6,
-   "miles_closed": 143.0,
+   "miles_closed": 134.3,
    "miles_unknown": 0.0,
-   "pct_open": 62.8,
-   "pct_passable": 69.5
+   "pct_open": 64.6,
+   "pct_passable": 71.4
   },
   "VA": {
-   "run_date": "2026-12-13",
-   "fetched_at": "2026-12-13 14:00:20.511508",
-   "nps_as_of": "7:13 A.M, Sunday, December 13, 2026",
+   "run_date": "2026-12-14",
+   "fetched_at": "2026-12-14 14:00:16.812313",
+   "nps_as_of": "6:57 A.M, Monday, December 14, 2026",
    "scope": "VA",
    "sections": 23,
    "miles_total": 216.9,
@@ -2231,10 +2231,10 @@
      "mp_end": 298.5,
      "length_mi": 2.1,
      "crossroads": "Price Park Picnic Area to Holloway Mountain Road",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather closure",
-     "gated": true
+     "status": "open",
+     "status_raw": "Ungated",
+     "notes": "",
+     "gated": false
     }
    },
    {
@@ -2287,9 +2287,9 @@
      "mp_end": 305.1,
      "length_mi": 6.6,
      "crossroads": "Holloway Mountain Road to US Highway 221 (Beacon Heights)",
-     "status": "closed",
-     "status_raw": "Closed",
-     "notes": "Weather closure",
+     "status": "open",
+     "status_raw": "Open",
+     "notes": "",
      "gated": true
     }
    },
