@@ -51,6 +51,7 @@ function rangeLabel(p) {
 // Link to this repo automatically when hosted at <user>.github.io/<repo>/
 function setRepoLink() {
   const link = document.getElementById("repo-link");
+  if (!link) return;                                        // code link removed from the page
   const { hostname, pathname } = window.location;
   if (hostname.endsWith("github.io")) {
     const user = hostname.split(".")[0];
