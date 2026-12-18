@@ -1,40 +1,40 @@
 {
- "run_date": "2026-12-15",
- "fetched_at": "2026-12-15 14:00:22.778488",
- "nps_as_of": "8:30 A.M, Tuesday, December 15, 2026",
+ "run_date": "2026-12-18",
+ "fetched_at": "2026-12-18 14:00:22.347422",
+ "nps_as_of": "8:00 A.M, Friday, December 18, 2026",
  "summary": {
   "NC": {
-   "run_date": "2026-12-15",
-   "fetched_at": "2026-12-15 14:00:22.778488",
-   "nps_as_of": "8:30 A.M, Tuesday, December 15, 2026",
+   "run_date": "2026-12-18",
+   "fetched_at": "2026-12-18 14:00:22.347422",
+   "nps_as_of": "8:00 A.M, Friday, December 18, 2026",
    "scope": "NC",
    "sections": 43,
    "miles_total": 252.1,
-   "miles_open": 126.8,
+   "miles_open": 64.7,
    "miles_reduced": 31.6,
-   "miles_closed": 93.7,
+   "miles_closed": 155.8,
    "miles_unknown": 0.0,
-   "pct_open": 50.3,
-   "pct_passable": 62.8
+   "pct_open": 25.7,
+   "pct_passable": 38.2
   },
   "ALL": {
-   "run_date": "2026-12-15",
-   "fetched_at": "2026-12-15 14:00:22.778488",
-   "nps_as_of": "8:30 A.M, Tuesday, December 15, 2026",
+   "run_date": "2026-12-18",
+   "fetched_at": "2026-12-18 14:00:22.347422",
+   "nps_as_of": "8:00 A.M, Friday, December 18, 2026",
    "scope": "ALL",
    "sections": 66,
    "miles_total": 469.0,
-   "miles_open": 311.2,
+   "miles_open": 249.1,
    "miles_reduced": 31.6,
-   "miles_closed": 126.2,
+   "miles_closed": 188.3,
    "miles_unknown": 0.0,
-   "pct_open": 66.4,
-   "pct_passable": 73.1
+   "pct_open": 53.1,
+   "pct_passable": 59.9
   },
   "VA": {
-   "run_date": "2026-12-15",
-   "fetched_at": "2026-12-15 14:00:22.778488",
-   "nps_as_of": "8:30 A.M, Tuesday, December 15, 2026",
+   "run_date": "2026-12-18",
+   "fetched_at": "2026-12-18 14:00:22.347422",
+   "nps_as_of": "8:00 A.M, Friday, December 18, 2026",
    "scope": "VA",
    "sections": 23,
    "miles_total": 216.9,
@@ -1699,9 +1699,9 @@
      "mp_end": 241.1,
      "length_mi": 11.4,
      "crossroads": "US-21 to Doughton Park Recreation Area and The Blufs Restaurant",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather Closure",
      "gated": true
     }
    },
@@ -2051,9 +2051,9 @@
      "mp_end": 288.0,
      "length_mi": 2.5,
      "crossroads": "Bamboo Gap to Aho Gap",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather Closure",
      "gated": true
     }
    },
@@ -2159,9 +2159,9 @@
      "mp_end": 294.5,
      "length_mi": 2.4,
      "crossroads": "US Highway 321/221 Blowing Rock to Sandy Flat Gap, including Moses Cone Manor",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather Closure",
      "gated": true
     }
    },
@@ -2195,9 +2195,9 @@
      "mp_end": 296.4,
      "length_mi": 1.8,
      "crossroads": "Sandy Flat Gap to Price Park Picnic Area",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather Closure",
      "gated": true
     }
    },
@@ -2287,9 +2287,9 @@
      "mp_end": 305.1,
      "length_mi": 6.6,
      "crossroads": "Holloway Mountain Road to US Highway 221 (Beacon Heights)",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather Closure",
      "gated": true
     }
    },
@@ -2595,9 +2595,9 @@
      "mp_end": 333.9,
      "length_mi": 3.0,
      "crossroads": "NC Highway 226 (Gillespie Gap) to Little Switzerland",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "Open with sporadic, short duration single lane closures between MP 317 - MP 344",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather Closure",
      "gated": true
     }
    },
@@ -2659,9 +2659,9 @@
      "mp_end": 342.1,
      "length_mi": 8.2,
      "crossroads": "Little Switzerland to Victor Crossing",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "Crabtree Falls Campground closed. Crabtree Falls Picnic Area open. Crabtree Falls Trail open with some walking bridge closures.",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather Closure. Crabtree Falls Campground closed.",
      "gated": true
     }
    },
@@ -2931,9 +2931,9 @@
      "mp_end": 375.7,
      "length_mi": 8.1,
      "crossroads": "North of Craggy Gardens Picnic Area to Bull Gap (North of Elk Mountain/Ox Creek Road)",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather Closure",
      "gated": true
     }
    },
@@ -2983,9 +2983,9 @@
      "mp_end": 381.9,
      "length_mi": 6.2,
      "crossroads": "Bull Gap (Elk Mountain/Ox Creek Road) to Folk Art Center",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather Closure",
      "gated": true
     }
    },
@@ -3235,9 +3235,9 @@
      "mp_end": 402.7,
      "length_mi": 9.1,
      "crossroads": "NC Route 191 (Brevard Road) to Stoney Bald",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather Closure",
      "gated": true
     }
    },
@@ -3275,9 +3275,9 @@
      "mp_end": 405.5,
      "length_mi": 2.8,
      "crossroads": "Stoney Bald to NC Highway 151 Access Road",
-     "status": "open",
-     "status_raw": "Open",
-     "notes": "",
+     "status": "closed",
+     "status_raw": "Closed",
+     "notes": "Weather Closure",
      "gated": true
     }
    },
